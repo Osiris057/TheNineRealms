@@ -1,5 +1,9 @@
 package com.ivaldi.theninerealms;
 
+import com.ivaldi.theninerealms.entity.ModEntities;
+import com.ivaldi.theninerealms.item.ModItemGroups;
+import com.ivaldi.theninerealms.item.ModItems;
+
 import net.fabricmc.api.ModInitializer;
 
 import net.minecraft.util.Identifier;
@@ -21,7 +25,11 @@ public class TheNineRealms implements ModInitializer {
 		// However, some things (like resources) may still be uninitialized.
 		// Proceed with mild caution.
 
-		LOGGER.info("Hello Fabric world!");
+		ModEntities.registerModEntities();
+		ModItems.registerModItems();
+		ModItemGroups.registerItemGroups();
+
+		LOGGER.info("TheNineRealms cargado");
 	}
 
 	public static Identifier id(String path) {
